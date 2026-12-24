@@ -3,11 +3,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-// Le nom "proxy" est imposé par Next.js 16 (c'était "middleware" avant).
-// Cette fonction s'exécute avant l'affichage des pages ciblées par le matcher.
 export function proxy(request: NextRequest) {
-  // On lit le cookie "session" envoyé automatiquement par le navigateur.
-  // "?.value" donne sa valeur, ou undefined si le cookie n'existe pas.
   const session = request.cookies.get("session")?.value;
 
   // La session est valide si le cookie existe et correspond à la valeur attendue.
